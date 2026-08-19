@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gray: {
+              50: '#f9fafb',
+              100: '#f3f4f6',
+              200: '#e5e7eb',
+              300: '#d1d5db',
+              400: '#9ca3af',
+              500: '#6b7280',
+              600: '#4b5563',
+              700: '#374151',
+              800: '#1f2937',
+              900: '#111827',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styles">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      background-color: #f3f4f6;
+    }
+    
+    .sparkline-svg {
+      width: 100%;
+      height: 60px;
+    }
+    
+    /* Custom Scrollbar for Sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #e5e7eb;
+      border-radius: 4px;
+    }
+    .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 h-screen flex overflow-hidden bg-gray-50">
+<!-- BEGIN: Sidebar -->
+<aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between h-full flex-shrink-0 relative z-10 shadow-sm" data-purpose="sidebar">
+<div class="flex flex-col h-full overflow-hidden">
+<!-- App Header -->
+<div class="p-4 flex items-center justify-between border-b border-gray-100">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 bg-gray-900 rounded-md flex items-center justify-center">
+<span class="text-white text-xs font-bold">S</span>
+</div>
+<span class="font-semibold text-sm">New Project</span>
+</div>
+<div class="flex space-x-1 text-gray-400">
+<i class="fas fa-plus text-xs cursor-pointer hover:text-gray-600"></i>
+<i class="fas fa-bars text-xs cursor-pointer hover:text-gray-600"></i>
+</div>
+</div>
+<!-- Navigation Section -->
+<div class="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-6">
+<!-- Navigate Group -->
+<div>
+<div class="text-xs font-medium text-gray-400 mb-2 px-2 flex justify-between items-center cursor-pointer">
+            Navigate <i class="fas fa-chevron-up text-[10px]"></i>
+</div>
+<ul class="space-y-0.5 text-sm">
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 bg-gray-100 rounded-md text-gray-900 font-medium" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-th-large w-4 text-center text-gray-600"></i>
+<span>Dashboard</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-folder w-4 text-center"></i>
+<span>Projects</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400 opacity-0 group-hover:opacity-100"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-sticky-note w-4 text-center"></i>
+<span>Notes</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400 opacity-0 group-hover:opacity-100"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-file-alt w-4 text-center"></i>
+<span>Files</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400 opacity-0 group-hover:opacity-100"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-comments w-4 text-center"></i>
+<span>Chats</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400 opacity-0 group-hover:opacity-100"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900 group" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-envelope w-4 text-center"></i>
+<span>Mail</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="bg-gray-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">8</span>
+<i class="fas fa-chevron-right text-[10px] text-gray-400 opacity-0 group-hover:opacity-100"></i>
+</div>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-users w-4 text-center"></i>
+<span>Users</span>
+</div>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-calendar-alt w-4 text-center"></i>
+<span>Calendar</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400 opacity-0 group-hover:opacity-100"></i>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-book w-4 text-center"></i>
+<span>Knowledge Base</span>
+</div>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-briefcase w-4 text-center"></i>
+<span>Clients</span>
+</div>
+</a>
+</li>
+<li>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fab fa-facebook-messenger w-4 text-center"></i>
+<span>Messenger</span>
+</div>
+</a>
+</li>
+</ul>
+</div>
+<!-- More Group -->
+<div>
+<div class="text-xs font-medium text-gray-400 mb-2 px-2 flex justify-between items-center cursor-pointer">
+            More <i class="fas fa-chevron-down text-[10px]"></i>
+</div>
+</div>
+<!-- Links Group -->
+<div>
+<div class="text-xs font-medium text-gray-400 mb-2 px-2 flex justify-between items-center cursor-pointer">
+            Links <i class="fas fa-chevron-down text-[10px]"></i>
+</div>
+</div>
+</div>
+<!-- Bottom Section -->
+<div class="p-3 border-t border-gray-100 space-y-1 text-sm text-gray-600">
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<i class="fas fa-cog w-4 text-center"></i>
+<span>Settings</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400"></i>
+</a>
+<a class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-gray-50 hover:text-gray-900" href="#">
+<div class="flex items-center space-x-3">
+<img alt="US Flag" class="w-4 h-4 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEdBAroCz6xDp_VQ3bdwZj4R4ckY8z3Ty0YDE6GYub92NnvkXVuVx2oukLyIGsVxvzbOg9GkZeo0LEKM3XjwEiAgcMo8zByquabwGTB98Ri7yF-2b4YC4fHbgOw8te0Y7DPXa3gi86HTcrHX-D4uTe0Kfsdr3-aoMBz0cU_dyE7-4Svto3RSAi4QKS-AllTI09VyfnW13QfDflfIOREzUApEQq80ZOk7ZSy9jbhHtozbAX97VGWMSnoA"/>
+<span>Language</span>
+</div>
+<i class="fas fa-chevron-right text-[10px] text-gray-400"></i>
+</a>
+<div class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-gray-50 hover:text-gray-900 cursor-pointer">
+<div class="flex items-center space-x-3">
+<i class="fas fa-moon w-4 text-center"></i>
+<span>Night Mode</span>
+</div>
+<div class="w-8 h-4 bg-gray-200 rounded-full relative cursor-pointer">
+<div class="w-3 h-3 bg-white rounded-full absolute left-0.5 top-0.5 shadow-sm"></div>
+</div>
+</div>
+<!-- User Profile -->
+<div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between px-2 cursor-pointer hover:bg-gray-50 rounded-md p-1">
+<div class="flex items-center space-x-2">
+<img alt="John Smith" class="w-8 h-8 rounded-full border border-gray-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARM0afRz41AgMgI2yPRsTarilDah6sguCUawWNtp1DpcW_aDYzOa034Yrclv6IbjgRHel5A-DMABFHql1hLtRJ-MsgWr7Awl8xsSVv5FRChnpioARPdffp1n8Cd6jlKcrhfheSnzblZ3_BRLHohz4dXfN5b1fh7uLkqUgbgK_PI7Y_1aUJLP2eA449CKDCB9U6Zp7c1emCLjy114_EFtBWdjNmpu2uratPWDJu6LzCWVCCsTe8C7f8PA"/>
+<div>
+<div class="text-xs font-semibold text-gray-900">John Smith</div>
+<div class="text-[10px] text-gray-500">john.smith@gmail.com</div>
+</div>
+</div>
+<i class="fas fa-chevron-up text-[10px] text-gray-400"></i>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-[#fafafa]" data-purpose="main-content">
+<!-- Top Browser Bar Mockup (Optional, based on image) -->
+<div class="h-12 bg-white border-b border-gray-200 flex items-center justify-center px-4 shrink-0 shadow-sm relative z-20">
+<div class="w-1/2 max-w-lg bg-gray-100 rounded-md h-7 flex items-center justify-center text-xs text-gray-500">
+<i class="fas fa-lock mr-2 text-[10px]"></i> www.spline.one
+      </div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Dashboard Header -->
+<header class="flex items-center justify-between" data-purpose="dashboard-header">
+<h1 class="text-xl font-bold text-gray-900">Sales Dashboard</h1>
+<div class="flex items-center space-x-4">
+<button class="flex items-center space-x-2 px-3 py-1.5 border border-gray-200 bg-white rounded-md text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50">
+<i class="fas fa-pen text-xs"></i>
+<span>Customize</span>
+</button>
+<div class="relative">
+<i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs"></i>
+<input class="pl-8 pr-8 py-1.5 w-48 border border-gray-200 rounded-md text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-300" placeholder="Search..." type="text"/>
+<span class="absolute right-2 top-1/2 transform -translate-y-1/2 text-[10px] text-gray-400 border border-gray-200 rounded px-1">⌘K</span>
+</div>
+<button class="flex items-center space-x-2 px-4 py-1.5 bg-gray-900 text-white rounded-md text-sm font-medium shadow-sm hover:bg-gray-800">
+<i class="fas fa-plus text-xs"></i>
+<span>Add Widget</span>
+</button>
+</div>
+</header>
+<!-- KPI Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-purpose="kpi-metrics">
+<!-- Metric Card 1 -->
+<div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+<h3 class="text-xs font-medium text-gray-500 mb-1">Total revenue</h3>
+<div class="flex items-baseline space-x-2 mb-1">
+<span class="text-2xl font-bold text-gray-900">$2.6M</span>
+<span class="text-xs font-medium text-green-500 flex items-center">
+<i class="fas fa-arrow-up mr-1 text-[8px]"></i> 18%
+              </span>
+</div>
+<p class="text-[10px] text-gray-400">From last week</p>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+<h3 class="text-xs font-medium text-gray-500 mb-1">Average order value</h3>
+<div class="flex items-baseline space-x-2 mb-1">
+<span class="text-2xl font-bold text-gray-900">$455</span>
+<span class="text-xs font-medium text-green-500 flex items-center">
+<i class="fas fa-arrow-up mr-1 text-[8px]"></i> 10%
+              </span>
+</div>
+<p class="text-[10px] text-gray-400">From last week</p>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+<h3 class="text-xs font-medium text-gray-500 mb-1">Tickets sold</h3>
+<div class="flex items-baseline space-x-2 mb-1">
+<span class="text-2xl font-bold text-gray-900">5,888</span>
+<span class="text-xs font-medium text-green-500 flex items-center">
+<i class="fas fa-arrow-up mr-1 text-[8px]"></i> 18%
+              </span>
+</div>
+<p class="text-[10px] text-gray-400">From last week</p>
+</div>
+<!-- Metric Card 4 -->
+<div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+<h3 class="text-xs font-medium text-gray-500 mb-1">Pageviews</h3>
+<div class="flex items-baseline space-x-2 mb-1">
+<span class="text-2xl font-bold text-gray-900">823,067</span>
+<span class="text-xs font-medium text-green-500 flex items-center">
+<i class="fas fa-arrow-up mr-1 text-[8px]"></i> 18%
+              </span>
+</div>
+<p class="text-[10px] text-gray-400">From last week</p>
+</div>
+</section>
+<!-- Revenue Sparkline Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" data-purpose="revenue-charts">
+<!-- Sparkline Card 1 (Blue) -->
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col">
+<h3 class="text-xs font-medium text-gray-400 mb-1">Revenue</h3>
+<div class="text-xl font-bold text-gray-900 mb-1">$20,560</div>
+<div class="flex items-center space-x-2 text-[10px] mb-4">
+<span class="font-medium text-green-500 flex items-center"><i class="fas fa-arrow-up mr-0.5 text-[8px]"></i>4.2%</span>
+<span class="text-gray-400">vs. $19,432 last</span>
+</div>
+<div class="relative h-16 w-full mb-4">
+<!-- Mock SVG for sparkline -->
+<svg class="sparkline-svg" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,25 Q10,20 20,25 T40,15 T60,20 T80,5 T100,10" fill="none" stroke="#e5e7eb" stroke-width="1.5"></path>
+<path d="M0,20 Q10,15 20,25 T40,10 T60,22 T80,8 T100,15" fill="none" stroke="#3b82f6" stroke-width="1.5"></path>
+</svg>
+<div class="absolute top-0 right-1/4 bg-gray-900 text-white text-[10px] px-1.5 py-0.5 rounded shadow">
+                 $345
+                 <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-auto border-t border-gray-100 pt-3">
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium">View More <i class="fas fa-chevron-right ml-1 text-[8px]"></i></button>
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium"><i class="fas fa-download mr-1"></i> Download</button>
+</div>
+</div>
+<!-- Sparkline Card 2 (Pink/Red) -->
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col">
+<h3 class="text-xs font-medium text-gray-400 mb-1">Revenue</h3>
+<div class="text-xl font-bold text-gray-900 mb-1">$20,560</div>
+<div class="flex items-center space-x-2 text-[10px] mb-4">
+<span class="font-medium text-green-500 flex items-center"><i class="fas fa-arrow-up mr-0.5 text-[8px]"></i>4.2%</span>
+<span class="text-gray-400">vs. $19,432 last</span>
+</div>
+<div class="relative h-16 w-full mb-4">
+<svg class="sparkline-svg" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,20 Q10,25 20,15 T40,25 T60,10 T80,20 T100,5" fill="none" stroke="#e5e7eb" stroke-width="1.5"></path>
+<path d="M0,15 Q10,10 20,20 T40,15 T60,25 T80,10 T100,18" fill="none" stroke="#ec4899" stroke-width="1.5"></path>
+</svg>
+<div class="absolute top-2 right-1/3 bg-gray-900 text-white text-[10px] px-1.5 py-0.5 rounded shadow">
+                 $345
+                 <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-auto border-t border-gray-100 pt-3">
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium">View More <i class="fas fa-chevron-right ml-1 text-[8px]"></i></button>
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium"><i class="fas fa-download mr-1"></i> Download</button>
+</div>
+</div>
+<!-- Sparkline Card 3 (Purple) -->
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col">
+<h3 class="text-xs font-medium text-gray-400 mb-1">Revenue</h3>
+<div class="text-xl font-bold text-gray-900 mb-1">$20,560</div>
+<div class="flex items-center space-x-2 text-[10px] mb-4">
+<span class="font-medium text-green-500 flex items-center"><i class="fas fa-arrow-up mr-0.5 text-[8px]"></i>4.2%</span>
+<span class="text-gray-400">vs. $19,432 last</span>
+</div>
+<div class="relative h-16 w-full mb-4">
+<svg class="sparkline-svg" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,10 Q10,15 20,5 T40,20 T60,5 T80,25 T100,10" fill="none" stroke="#e5e7eb" stroke-width="1.5"></path>
+<path d="M0,25 Q10,10 20,25 T40,10 T60,20 T80,10 T100,20" fill="none" stroke="#8b5cf6" stroke-width="1.5"></path>
+</svg>
+<div class="absolute top-1 right-1/3 bg-gray-900 text-white text-[10px] px-1.5 py-0.5 rounded shadow">
+                 $345
+                 <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-auto border-t border-gray-100 pt-3">
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium">View More <i class="fas fa-chevron-right ml-1 text-[8px]"></i></button>
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium"><i class="fas fa-download mr-1"></i> Download</button>
+</div>
+</div>
+<!-- Sparkline Card 4 (Teal) -->
+<div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col">
+<h3 class="text-xs font-medium text-gray-400 mb-1">Revenue</h3>
+<div class="text-xl font-bold text-gray-900 mb-1">$20,560</div>
+<div class="flex items-center space-x-2 text-[10px] mb-4">
+<span class="font-medium text-green-500 flex items-center"><i class="fas fa-arrow-up mr-0.5 text-[8px]"></i>4.2%</span>
+<span class="text-gray-400">vs. $19,432 last</span>
+</div>
+<div class="relative h-16 w-full mb-4">
+<svg class="sparkline-svg" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,15 Q10,20 20,10 T40,25 T60,15 T80,5 T100,15" fill="none" stroke="#e5e7eb" stroke-width="1.5"></path>
+<path d="M0,22 Q10,12 20,22 T40,12 T60,20 T80,15 T100,22" fill="none" stroke="#14b8a6" stroke-width="1.5"></path>
+</svg>
+<div class="absolute top-2 right-1/4 bg-gray-900 text-white text-[10px] px-1.5 py-0.5 rounded shadow">
+                 $345
+                 <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-auto border-t border-gray-100 pt-3">
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium">View More <i class="fas fa-chevron-right ml-1 text-[8px]"></i></button>
+<button class="text-xs text-gray-500 hover:text-gray-900 font-medium"><i class="fas fa-download mr-1"></i> Download</button>
+</div>
+</div>
+</section>
+<!-- Sales Tables Section -->
+<section data-purpose="sales-tables">
+<!-- Table Header Area -->
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-bold text-gray-900">Sales Tables</h2>
+<button class="flex items-center space-x-2 px-3 py-1.5 bg-gray-900 text-white rounded-md text-xs font-medium shadow-sm hover:bg-gray-800">
+<i class="fas fa-plus text-[10px]"></i>
+<span>Add Client</span>
+</button>
+</div>
+<!-- Main Table Container -->
+<div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden text-xs">
+<!-- Table Toolbar -->
+<div class="p-3 border-b border-gray-200 flex items-center justify-between bg-gray-50/50">
+<div class="flex items-center space-x-2">
+<input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/>
+<span class="text-gray-600 font-medium">Select All</span>
+</div>
+<div class="flex items-center space-x-3">
+<button class="flex items-center space-x-1 text-gray-500 hover:text-gray-900">
+<i class="fas fa-filter text-[10px]"></i>
+<span>Filters</span>
+</button>
+<div class="w-px h-3 bg-gray-300"></div>
+<div class="relative">
+<i class="fas fa-search absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 text-[10px]"></i>
+<input class="pl-6 pr-2 py-1 w-32 border-none bg-transparent focus:ring-0 text-xs" placeholder="Search" type="text"/>
+</div>
+<div class="w-px h-3 bg-gray-300"></div>
+<button class="flex items-center space-x-1 text-gray-500 hover:text-gray-900">
+<i class="fas fa-pen text-[10px]"></i>
+<span>Edit</span>
+</button>
+<button class="flex items-center space-x-1 text-gray-500 hover:text-gray-900">
+<i class="fas fa-trash text-[10px]"></i>
+<span>Delete</span>
+</button>
+<div class="ml-4 flex items-center border border-gray-200 rounded-md overflow-hidden bg-white">
+<button class="p-1.5 hover:bg-gray-50"><i class="fas fa-bars text-[10px] text-gray-500"></i></button>
+<div class="w-px h-full bg-gray-200"></div>
+<button class="p-1.5 hover:bg-gray-50 bg-gray-100"><i class="fas fa-th text-[10px] text-gray-900"></i></button>
+</div>
+</div>
+</div>
+<!-- The Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="text-gray-500 font-medium border-b border-gray-100">
+<th class="p-3 w-10 text-center"><input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></th>
+<th class="p-3">Name User <i class="fas fa-chevron-up text-[8px] ml-1"></i></th>
+<th class="p-3">Company <i class="fas fa-chevron-down text-[8px] ml-1"></i></th>
+<th class="p-3">Phone <i class="fas fa-chevron-down text-[8px] ml-1"></i></th>
+<th class="p-3">Joining Date <i class="fas fa-chevron-down text-[8px] ml-1"></i></th>
+<th class="p-3">Projects <i class="fas fa-chevron-down text-[8px] ml-1"></i></th>
+<th class="p-3">Joining Date <i class="fas fa-chevron-down text-[8px] ml-1"></i></th>
+<th class="p-3">Status <i class="fas fa-chevron-down text-[8px] ml-1"></i></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 text-gray-700">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50 group">
+<td class="p-3 text-center"><input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></td>
+<td class="p-3">
+<div class="flex items-center space-x-2">
+<img alt="Zachary Gomez" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_IZSGZJmVaKt02iFxop9SOlEjGwXd_aDLxSbIOt6DxZ_g5BOl26J6T7o5YpC3GuIzKi4VfPygkJ2mvLzlETiuUdJSZ3gLyiGe6bVDndQkDTq6ODDyhCnW7gqzs1VCh8a5ruYyjb2l44AVLR45w9dGAVK1uaYd2MDEETu8zmDFvikPQO8UTrgdGqVnaYs67t82UoQnV7IeDEUMxH2LFs2GSZgb_Xx9lzhUm4Viiyx4MNsH8WkjZWrhXA"/>
+<span class="font-medium text-gray-900">Zachary Gomez</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">IBM</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<img alt="US" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0bvTbcM2-RIzQFASAF3tBybA4nwTolWMvZykT60mxMiu6Lhf8ck9Ylem_ynqWcCTH6LCSG30zDlLvN2QnVRhVmQur66bsWSzgwow-bWgY_gUL791d-dcRTJoOa2-IZEcSTnPdJ-1PV93DgbwU4H8uifVadpgcLH104gO-fl4MMAX0hK2v2XvCK2rUt2SaXc5Z4vnA6wnExxOciJlUpBuD3babhrzGG02ZxMJ_6ciTGgMFtwg1s4ITig"/>
+<span>+1 454 544 85 58</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<i class="fas fa-folder text-gray-400 text-[10px]"></i>
+<span>21</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-yellow-100 text-yellow-800">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span> Pending
+                      </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50 group">
+<td class="p-3 text-center"><input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></td>
+<td class="p-3">
+<div class="flex items-center space-x-2">
+<img alt="Amanda Montgomery" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5d49DhTFQq3MBNjlQXUJAtZSONPU2N6Q6Jk2o5wqWTCVnjK4UnckfGAHOgIBBSljuDbcXDzd2I5_vYACJuVkLSGLAcZkCVUS2_65JasFZGnFYQrnZ_QLXEepSCX9H8_EnAdlDBRaVrRXLJkAClEd3YIP7qPkA0EH1HcZirXZEKYxmVUgaDGjMXS01FD9K54kaAldIiXPOpZgtMo6mneiWGjCK3zxzq0UwFV7KsXVfC8o9VOLzF9cirw"/>
+<span class="font-medium text-gray-900">Amanda Montgomery</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">The Walt Disney Company</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<img alt="UK" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRVMQX_b7-mTpK3QQ_JEYveGxUSsioXOiIAsl1YK6wF4Si86Bl8rXaqkE36qceobs712lJHZ_znf46s4Cd1gXL1hIycoNK44IXgcQpNQuPzOLPEi0qDxtMuftL4X7zg4yta71XQEQtv4np5G_E1PvHcfYZT5s6CFGAJpoaa9iBrmZZvD2PqLPSv-lKdtdcUC_RsWPBpKHRwGIbEK4ZE_SuZeQTRmmxFTlv4Cc_s4ZCjZ9YgEhcTYXNIA"/>
+<span>+1 454 544 85 58</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<i class="fas fa-folder text-gray-400 text-[10px]"></i>
+<span>21</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-800">
+<i class="fas fa-check mr-1.5 text-[8px]"></i> Paid
+                      </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50 group">
+<td class="p-3 text-center"><input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></td>
+<td class="p-3">
+<div class="flex items-center space-x-2">
+<img alt="Lester Holland" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNiZb93wvotaHGPGmkmVUxShnweE9GNj3eTBHLmbrowExOE8VoNHe4r8qVZ61k-FWl-AvumlUAp2JATZ8ai6yYNv9Lwf-iyngZv6-qtNn2YhGuhj1xXJQDiIfhg_vI0lnXtF-vbX8F4mvPqp4oJ_254baJx5kcBxepJpF1p13brnKmf3RsmCG9VVxsy7Afk3YfJ7PIyDlpiEP1czsQ2vzLvpeGwn23BdNE9uTKVZ6M0YZelcv_2DKnhA"/>
+<span class="font-medium text-gray-900">Lester Holland</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">Louis Vuitton</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<img alt="FR" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv-rWyzUNQ6HO7mQ9OzOVq5Fs3A357DE2AFqi81tJ0z9cysEITm4HTLlZAu8SeFcOu-EcT4oOdbWOmlF4kt1XD9h5byAJK6hDQWNV6ybgUWFoeecrW7VWeOd_Dn-wWxHVMpsdnViTXDAO2-Yx7oEdRRuz3eIC7fQLbhMMsnpCg2d2PT3OViNnQQqiRgA-E-RE7qeTIrErP15EnmXVshIXtqzDPsvgAFPUDBgjhSOz-5VuPSY95XhXZWg"/>
+<span>+1 454 544 85 58</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<i class="fas fa-folder text-gray-400 text-[10px]"></i>
+<span>21</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-red-100 text-red-800">
+<i class="fas fa-times mr-1.5 text-[8px]"></i> Failed
+                      </span>
+</td>
+</tr>
+<!-- Row 4 (Selected) -->
+<tr class="bg-gray-50 group">
+<td class="p-3 text-center"><input checked="" class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></td>
+<td class="p-3">
+<div class="flex items-center space-x-2">
+<img alt="Max Allison" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsba9iN6NCg6ItF6dVQ6eZvmR9qsSS9-gBOUt8cKEFcf0UHWQcW386SM4Tuw0QT2uZgaS2wDwJM3Fk4oUG0l8HpGsrj0vt_23kzF7eudFCtbJsdrQVegFx63sMLsIl_mafgs9Q8K-9OMkovmY9cGdAfWtYsoK-GtiZEMS2GmxTqoFZP0N8gbWPvNflO9TeV9oPuSaFLdTPjOq4KWRp14RqSQZT06dGGN_gHeXNKUqFqyqYQLklqRT_LQ"/>
+<span class="font-medium text-gray-900">Max Allison</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">Apple</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<img alt="US" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-DoJbktWbddzdpDJKWY47PO6xPskEOGtn1PE_7LlU5XpE61I-aBz5h93AvSvBWZAtOU9Twq6_sdD6PmoB_CdQ7QsCW1aNyeCMmLxZk8M3wuaHFuuSSSe5dq6jtEinAhjpF8X8uttZn2IVGGTqv3c1nok5gYzsRQFUAcSaJebFwnF6OzWspHuKcpNBOmpj7KcaDSY6YWC0t9KI4OLtp80jg_mf8OLFU60Qb2g7O7Ek1che5zbtjN_kIQ"/>
+<span>+1 454 544 85 58</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">6 March 2078</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<i class="fas fa-folder text-gray-400 text-[10px]"></i>
+<span>21</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">8 March 2078</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-yellow-100 text-yellow-800">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span> Pending
+                      </span>
+</td>
+</tr>
+<!-- Additional rows to match image roughly -->
+<tr class="hover:bg-gray-50 group">
+<td class="p-3 text-center"><input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></td>
+<td class="p-3">
+<div class="flex items-center space-x-2">
+<img alt="Richard Gregory" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4IKGVKYSjeaq8r8fA13k_8wcP89BHLcGhll1oJwT38qgJf47Wk8qUVArBB_o7t9WM5HhYNBIJVrvv2_D9Yws907SYLQJ2vwXvJl9wGJxSjNNS8yAqkZRODrL7Wm3BP0g1kZxsGK01Rf1yG58YcVuz2CqHa8FKC8BW4fGdzQUQvl0E4LAYr3kOhKc_DjRCHAha2ldDoWv2OWgQdkq-LT1Q0fGLoZ-Uxd-A7UV9uVvSGxxvJafGxHkpEg"/>
+<span class="font-medium text-gray-900">Richard Gregory</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">Mastercard</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<img alt="US" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbOpBEvfnnclQa5ArPzFNmk1FGgUzAa-WI88Vu8yGmdGvYK9lVHmTPItpZHF50dRIde1xGMWVV89-a5VvXDCuwl7ZZolvkaYgWUTeG-fb241TziCek-3vmKTVDPBxq8Z6PcwrFauLzJeB2ZBGJjjzjAWUcXWxOOg1curqfmqMhOu9mWst5y06uLBtwXVA1Tp7moszQ9qxUAVrRYjaBVd-gd3hhA-Na6h7llyg-VB6E2QPkZ796P-0IhQ"/>
+<span>+1 454 544 85 58</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">6 March 2076</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<i class="fas fa-folder text-gray-400 text-[10px]"></i>
+<span>21</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">6 March 2076</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-yellow-100 text-yellow-800">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span> Pending
+                      </span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 group">
+<td class="p-3 text-center"><input class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-3 w-3" type="checkbox"/></td>
+<td class="p-3">
+<div class="flex items-center space-x-2">
+<img alt="Clifford Caldwell" class="w-5 h-5 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4fCnMooDxQCSx8h5-TxU7Jd8ZZDtWJYEFjLoUSuriYmcaHII7FZetFv9r4GPip-70gA8g-ZwzcPys4O998eHEExHa577R_7mIqeRTcEGYaJqydK4TRI5bc5A7XeXG6MfX0TFwoBXsm4LtACPjcEzqSRb5D5FgOFUCRl72hahCYr5Oma5bNufON1fLkgsWJ-sWeIQLxPV_k6J52D_hFjiflhhtZ8FIEH7RqeHH2gpL6i6IJsqvHBAGgg"/>
+<span class="font-medium text-gray-900">Clifford Caldwell</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">Starbucks</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<img alt="US" class="w-3 h-3 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlzMm-ToPQ54YBSb7IxPXXYHZw93Qe_Dg38-w25J523_9nbDlazeijP_yg6ZHOqPwEB_QxmlsVoVCpZNAhLSWt8zQrXoV-6in3c0WfWgHHGTxPOYDKZQIkodAQSec9Hr4AzIqQa8OW_RQbmr5RGtNRhlFadtDdVgbSqa6BlXtzk9EtPTJVBeLuPBNX1zE0ZWt-OMyT-O7t_SCf7Ky5Fb7SVmN30-wJij4U4L6Mb58JJKWtUID4AnJTqg"/>
+<span>+1 454 544 85 58</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">6 March 2076</td>
+<td class="p-3">
+<div class="flex items-center space-x-1">
+<i class="fas fa-folder text-gray-400 text-[10px]"></i>
+<span>21</span>
+</div>
+</td>
+<td class="p-3 text-gray-500">6 March 2076</td>
+<td class="p-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-800">
+<i class="fas fa-check mr-1.5 text-[8px]"></i> Paid
+                      </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination -->
+<div class="p-3 border-t border-gray-200 flex items-center justify-between text-xs bg-white">
+<div class="flex items-center space-x-1">
+<button class="w-6 h-6 flex items-center justify-center rounded border border-gray-200 text-gray-400 hover:bg-gray-50"><i class="fas fa-chevron-left text-[8px]"></i></button>
+<button class="w-6 h-6 flex items-center justify-center rounded border border-gray-200 text-gray-900 bg-gray-50 font-medium">1</button>
+<button class="w-6 h-6 flex items-center justify-center rounded border border-transparent text-gray-500 hover:bg-gray-50">2</button>
+<button class="w-6 h-6 flex items-center justify-center rounded border border-transparent text-gray-500 hover:bg-gray-50">3</button>
+<span class="text-gray-400 px-1">...</span>
+<button class="w-6 h-6 flex items-center justify-center rounded border border-transparent text-gray-500 hover:bg-gray-50">21</button>
+</div>
+<button class="text-gray-500 hover:text-gray-900 font-medium">Load More</button>
+<button class="w-6 h-6 flex items-center justify-center rounded border border-gray-200 text-gray-600 hover:bg-gray-50"><i class="fas fa-chevron-right text-[8px]"></i></button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- END: Main Content Area -->
+</body></html>
